@@ -7,12 +7,12 @@
 <link rel="icon" href="icons/bomb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div id="app">
   <header>
-    <h1><img src="icons/bomb.png" alt=""> Campo Minado <span>2</span><em>v2.4</em></h1>
+    <h1><img src="icons/bomb.png" alt=""> Campo Minado <span>2</span><em>v2.5</em></h1>
     <div class="diffs" id="diffs">
       <button data-d="facil">Fácil</button>
       <button data-d="medio" class="on">Médio</button>
@@ -33,6 +33,7 @@
     <div class="stat"><small>Tempo</small><b id="hTime">0</b></div>
     <div class="stat"><small>Pontos</small><b id="hScore">0</b></div>
     <div class="stat"><small>Combo</small><b id="hCombo">x0</b></div>
+    <div class="stat"><small>Evento em</small><b id="hEvent">–</b></div>
     <div class="stat quake"><small><img src="icons/bolt.png" alt=""> Tremor em</small><b id="hQuake">–</b></div>
   </div>
 
@@ -76,9 +77,16 @@
         <ul>
           <li><img src="icons/compass.png" alt=""><span><b>Casa bússola</b> — ao abrir, uma seta aponta para a mina fechada mais próxima.</span></li>
           <li><img src="icons/coins.png" alt=""><span><b>Casa de ouro</b> — +100 pontos.</span></li>
+          <li><img src="icons/rocket.png" alt=""><span><b>Casa-foguete</b> — abre outra casa segura sozinha.</span></li>
+          <li><img src="icons/clock.png" alt=""><span><b>Casa-relógio</b> — tira 5 segundos do seu tempo.</span></li>
+          <li><img src="icons/question.png" alt=""><span><b>Caixa misteriosa</b> — efeito sorteado: item, pontos, escudo… ou pegadinha (tremor, ladrão, névoa).</span></li>
         </ul>
+        <h3 class="good">Eventos globais <small>(novo tipo)</small></h3>
+        <p class="hint">A cada poucos lances acontece um evento no campo todo, bom ou ruim: ajuda humanitária, bênção, cura, sorte · maré de névoa, ventania, tremor forte, gelo súbito, roubo, apagão. O contador "Evento em" fica no topo.</p>
         <h3 class="bad">Atrapalham</h3>
         <ul>
+          <li><img src="icons/magnet.png" alt=""><span><b>Casa-ímã</b> — puxa uma mina próxima na sua direção.</span></li>
+          <li><img src="icons/ice.png" alt=""><span><b>Casa gélida</b> — congela casas ao redor.</span></li>
           <li><img src="icons/skull.png" alt=""><span><b>Mina pesada</b> — tira 2 vidas (o escudo ainda protege).</span></li>
           <li><img src="icons/gas.png" alt=""><span><b>Mina de gás</b> — ao explodir, solta uma nuvem de névoa permanente.</span></li>
           <li><img src="icons/siren.png" alt=""><span><b>Mina-sirene</b> — ao explodir, dispara um tremor.</span></li>
@@ -134,7 +142,7 @@
 
 <div id="res" class="modal hidden"><div class="card wide"><div id="resBody"></div><button id="resClose">Fechar</button></div></div>
 
-<script src="game.js?v=7"></script>
+<script src="game.js?v=8"></script>
 <script src="mp.js?v=3"></script>
 </body>
 </html>

@@ -157,3 +157,8 @@ footer a{color:var(--mag)}
 .rating{border-top:2px dashed #888;margin-top:10px;padding-top:8px;text-align:center}
 .rating .big{font-family:var(--px);font-size:20px;margin:6px 0}.rating .good{color:#060}.rating .bad{color:#a00}
 .parts{max-width:340px;margin:8px auto 0;text-align:left}.parts li{display:flex;justify-content:space-between;margin:2px 0}
+
+/* v2.5 */
+.cell.ct-spring{background:#ffe4cc}.cell.ct-clock{background:#d8ecff}.cell.ct-magnet{background:#f5d4d4}.cell.ct-frost{background:#d4f0ff}.cell.ct-myst{background:#f3e6ff}
+.cell.ct-spring .badge,.cell.ct-clock .badge,.cell.ct-magnet .badge,.cell.ct-frost .badge,.cell.ct-myst .badge{width:42%;height:42%;right:0;left:auto}
+.stats-wide .stat{min-width:90px}

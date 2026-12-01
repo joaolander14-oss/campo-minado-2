@@ -5,14 +5,15 @@ const img = (n, cls) => `<img src="icons/${n}.png" alt=""${cls ? ` class="${cls}
 
 // T = total de itens espalhados; types = limite de TIPOS de item diferentes por mapa (sorteados a cada jogo)
 const DIFFS = {
-  facil:    { name: 'Fácil',    w: 9,  h: 9,  m: 10, T: 9,  types: 5, ice: 4,  lock: 2,  fog: 1, fogR: 1, fogEvery: 3, thief: 1, alarm: 1, tb: 2,  every: 8, k: 1, tbSec: 14, lives: 3, startShield: 1, mult: 1,   mHeavy: 1,  mGas: 1,  mSiren: 1, cComp: 2, cGold: 2,  cBlur: 2 },
-  medio:    { name: 'Médio',    w: 16, h: 16, m: 40, T: 20, types: 6, ice: 14, lock: 6,  fog: 2, fogR: 1, fogEvery: 3, thief: 3, alarm: 3, tb: 5,  every: 7, k: 2, tbSec: 12, lives: 3, startShield: 1, mult: 1,   mHeavy: 5,  mGas: 4,  mSiren: 4, cComp: 5, cGold: 6,  cBlur: 5 },
-  dificil:  { name: 'Difícil',  w: 30, h: 16, m: 99, T: 32, types: 6, ice: 30, lock: 12, fog: 3, fogR: 1, fogEvery: 3, thief: 5, alarm: 5, tb: 10, every: 6, k: 3, tbSec: 10, lives: 3, startShield: 1, mult: 1,   mHeavy: 10, mGas: 8,  mSiren: 8, cComp: 9, cGold: 10, cBlur: 8 },
-  hardcore: { name: 'Hardcore', w: 20, h: 20, m: 80, T: 18, types: 5, ice: 40, lock: 10, fog: 4, fogR: 2, fogEvery: 3, thief: 6, alarm: 6, tb: 12, every: 4, k: 3, tbSec: 8,  lives: 1, startShield: 0, mult: 2,   mHeavy: 10, mGas: 10, mSiren: 8, cComp: 5, cGold: 4,  cBlur: 10 },
+  facil:    { name: 'Fácil',    w: 9,  h: 9,  m: 10, T: 9,  types: 5, ice: 4,  lock: 2,  fog: 1, fogR: 1, fogEvery: 3, thief: 1, alarm: 1, tb: 2,  every: 8, k: 1, tbSec: 14, lives: 3, startShield: 1, mult: 1,   mHeavy: 1,  mGas: 1,  mSiren: 1, cComp: 2, cGold: 2,  cBlur: 2, cSpring: 1, cClock: 1, cMagnet: 1, cFrost: 1, cMyst: 1, eventEvery: 10 },
+  medio:    { name: 'Médio',    w: 16, h: 16, m: 40, T: 20, types: 6, ice: 14, lock: 6,  fog: 2, fogR: 1, fogEvery: 3, thief: 3, alarm: 3, tb: 5,  every: 7, k: 2, tbSec: 12, lives: 3, startShield: 1, mult: 1,   mHeavy: 5,  mGas: 4,  mSiren: 4, cComp: 5, cGold: 6,  cBlur: 5, cSpring: 3, cClock: 3, cMagnet: 3, cFrost: 3, cMyst: 3, eventEvery: 8 },
+  dificil:  { name: 'Difícil',  w: 30, h: 16, m: 99, T: 32, types: 6, ice: 30, lock: 12, fog: 3, fogR: 1, fogEvery: 3, thief: 5, alarm: 5, tb: 10, every: 6, k: 3, tbSec: 10, lives: 3, startShield: 1, mult: 1,   mHeavy: 10, mGas: 8,  mSiren: 8, cComp: 9, cGold: 10, cBlur: 8, cSpring: 6, cClock: 5, cMagnet: 5, cFrost: 5, cMyst: 5, eventEvery: 7 },
+  hardcore: { name: 'Hardcore', w: 20, h: 20, m: 80, T: 18, types: 5, ice: 40, lock: 10, fog: 4, fogR: 2, fogEvery: 3, thief: 6, alarm: 6, tb: 12, every: 4, k: 3, tbSec: 8,  lives: 1, startShield: 0, mult: 2,   mHeavy: 10, mGas: 10, mSiren: 8, cComp: 5, cGold: 4,  cBlur: 10, cSpring: 3, cClock: 3, cMagnet: 5, cFrost: 5, cMyst: 4, eventEvery: 5 },
 };
 const MT_ICON = { heavy: 'skull', gas: 'gas', siren: 'siren' };
 const MT_NAME = { heavy: 'MINA PESADA! Você perdeu 2 vidas.', gas: 'MINA DE GÁS! Uma nuvem tóxica (névoa) se espalhou.', siren: 'MINA-SIRENE! Um tremor foi disparado.' };
-const ARROWS = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
+const CT_ICON = { spring: 'rocket', clock: 'clock', magnet: 'magnet', frost: 'ice', myst: 'question' };
+const ARROWS =['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
 const ITEMS = {
   life:   { icon: 'heart',     name: 'Vida extra' },
   shield: { icon: 'shield',    name: 'Escudo' },
@@ -64,7 +65,7 @@ function newGame(key, seed, online) {
   g = {
     d, w: d.w, h: d.h, N, started: false, over: false, won: false, lives: d.lives,
     inv: { shield: d.startShield, radar: 0, wrench: 0, lupa: 0, freeze: 0, dynamite: 0, key: 0, sonar: 0, fan: 0 }, streak: 0, opened: 0,
-    online: !!online, deadlineAt: 0,
+    springs: 0, online: !!online, deadlineAt: 0, blackout: 0, nextEvent: d.eventEvery, lastEvent: '',
     st: { hits: 0, shield: 0, items: 0, used: 0, tbDef: 0, tbExp: 0, thief: 0, alarm: 0, locks: 0, ice: 0, stolen: 0, heavy: 0, gas: 0, siren: 0 },
     fogs: [], fogSet: new Set(), fogOff: 0, alarm: false, types: [], slots: [], hot: [], pool: [], itemList: [],
     moves: 0, nextTremor: d.every, score: 0, t0: 0, elapsed: 0, freezeUntil: 0, target: null,
@@ -130,7 +131,7 @@ function place(first) {
   rest.splice(0, d.alarm).forEach(i => g.cells[i].haz = 'alarm');
   rest.splice(0, d.tb).forEach(i => g.cells[i].tb = 1);
   // tipos de casa: bússola, ouro, borrada
-  [['compass', d.cComp], ['gold', d.cGold], ['blur', d.cBlur]].forEach(([t, n]) => rest.splice(0, n).forEach(i => g.cells[i].ct = t));
+  [['compass', d.cComp], ['gold', d.cGold], ['blur', d.cBlur], ['spring', d.cSpring], ['clock', d.cClock], ['magnet', d.cMagnet], ['frost', d.cFrost], ['myst', d.cMyst]].forEach(([t, n]) => rest.splice(0, n).forEach(i => g.cells[i].ct = t));
   // nuvens de névoa: começam longe do primeiro clique e derivam pelo campo
   const fx = first % g.w, fy = (first / g.w) | 0;
   for (let n = 0; n < d.fog; n++) {
@@ -169,6 +170,7 @@ function paint(i) {
         else if (n) { html = `<b class="n${n}">${n}</b>`; cls += ' n-chord'; }
         if (c.ct === 'compass' && c.arrow) { html += `<i class="arw">${c.arrow}</i>`; cls += ' compass'; }
         if (c.ct === 'gold') { html += img('coins', 'badge'); cls += ' gold'; }
+        else if (CT_ICON[c.ct]) { html += img(CT_ICON[c.ct], 'badge'); cls += ' ct-' + c.ct; }
         if (c.saved) html += img('shield', 'badge');
       }
       if (c.haz && !fg) html += img(HAZ[c.haz], 'badge');
@@ -189,7 +191,8 @@ function paint(i) {
 /* névoa: nuvens que derivam e escondem os números por baixo delas */
 function recomputeFog() {
   const old = g.fogSet, s = new Set();
-  if (g.moves >= g.fogOff) for (const f of g.fogs) for (let dy = -g.d.fogR; dy <= g.d.fogR; dy++) for (let dx = -g.d.fogR; dx <= g.d.fogR; dx++) {
+  if (g.moves >= g.fogOff && g.moves < g.blackout) for (let i = 0; i < g.N; i++) s.add(i);
+  else if (g.moves >= g.fogOff) for (const f of g.fogs) for (let dy = -g.d.fogR; dy <= g.d.fogR; dy++) for (let dx = -g.d.fogR; dx <= g.d.fogR; dx++) {
     const x = f.x + dx, y = f.y + dy; if (x >= 0 && y >= 0 && x < g.w && y < g.h) s.add(y * g.w + x);
   }
   g.fogSet = s;
@@ -203,6 +206,7 @@ function moveFogs() {
     if (f.x < 0 || f.x >= g.w) { f.dx = -f.dx; f.x = Math.max(0, Math.min(g.w - 1, f.x)); }
     if (f.y < 0 || f.y >= g.h) { f.dy = -f.dy; f.y = Math.max(0, Math.min(g.h - 1, f.y)); }
   }
+  g.fogs = g.fogs.filter(f => !f.ttl || --f.ttl > 0);
   recomputeFog();
 }
 function steal(i) {
@@ -239,6 +243,8 @@ function hud() {
   const q = Math.max(0, g.nextTremor - g.moves);
   $('#hQuake').textContent = g.started ? q + (q === 1 ? ' lance' : ' lances') : g.d.every + ' lances';
   $('.quake').classList.toggle('warn', g.started && q <= 1 && !g.over);
+  const ev = Math.max(0, g.nextEvent - g.moves);
+  $('#hEvent').textContent = g.started ? ev + (ev === 1 ? ' lance' : ' lances') : g.d.eventEvery + ' lances';
 }
 function renderInv() {
   $('#inv').innerHTML = g.slots.map(k => {
@@ -272,7 +278,52 @@ function collect(i) {
   pop(i, ITEMS[k].icon);
 }
 
+let flooding = 0;
 function floodOpen(start) {
+  flooding++;
+  try { floodOpen0(start); } finally { flooding--; }
+  if (!flooding) while (g.springs > 0 && !g.over) { g.springs--; springOpen(); }
+}
+function springOpen() {
+  const hid = [...g.cells.keys()].filter(i => { const c = g.cells[i]; return !c.o && !c.m && !c.f && !c.det && !c.ice && !c.lock; });
+  if (!hid.length) return;
+  const edge = hid.filter(i => g.nb[i].some(j => g.cells[j].o)), pool = edge.length ? edge : hid;
+  const i = pool[Math.floor(g.rng() * pool.length)];
+  floodOpen(i); pop(i, 'rocket'); say('FOGUETE! Outra casa segura foi aberta para você.', 'good');
+}
+function nearestMineStep(i) {   // casa-ímã: puxa a mina fechada mais próxima um passo na direção da casa
+  const x = i % g.w, y = (i / g.w) | 0; let best = -1, bd = 1e9;
+  g.cells.forEach((c, j) => { if (c.m && !c.o && !c.f && !c.det) { const dx = j % g.w - x, dy = ((j / g.w) | 0) - y, d = Math.max(Math.abs(dx), Math.abs(dy)); if (d >= 2 && d <= 4 && d < bd) { bd = d; best = j; } } });
+  if (best < 0) return false;
+  const bx = best % g.w, by = (best / g.w) | 0;
+  const opts = g.nb[best].filter(j => { const c = g.cells[j]; return !c.m && !c.o && !c.f && !c.det && !c.lock && Math.max(Math.abs(j % g.w - x), Math.abs(((j / g.w) | 0) - y)) < bd; });
+  if (!opts.length) return false;
+  const j = opts[Math.floor(g.rng() * opts.length)];
+  g.cells[best].m = false; g.cells[j].m = true; g.cells[j].mt = g.cells[best].mt; g.cells[best].mt = null;
+  pulse([...g.nb[best], ...g.nb[j]]); return true;
+}
+function cellFx(i, c) {
+  if (c.ct === 'spring') g.springs++;
+  else if (c.ct === 'clock') { g.t0 = Math.min(g.t0 + 5000, performance.now()); score(20); pop(i, 'clock'); say('CASA-RELÓGIO! Você ganhou 5 segundos.', 'good'); }
+  else if (c.ct === 'magnet') { const ok = nearestMineStep(i); pop(i, 'magnet'); sfx('quake'); say(ok ? 'CASA-ÍMÃ! Uma mina foi puxada na sua direção — os números mudaram.' : 'Casa-ímã: não havia mina ao alcance.', ok ? 'bad' : 'info'); }
+  else if (c.ct === 'frost') {
+    const x = i % g.w, y = (i / g.w) | 0, near = [...g.cells.keys()].filter(j => { const cc = g.cells[j]; return !cc.o && !cc.f && !cc.det && !cc.lock && !cc.ice && Math.max(Math.abs(j % g.w - x), Math.abs(((j / g.w) | 0) - y)) <= 3; });
+    shuffle(near).slice(0, 4).forEach(j => { g.cells[j].ice = true; paint(j); });
+    pop(i, 'ice'); sfx('ice'); say('CASA GÉLIDA! Casas ao redor congelaram.', 'bad');
+  }
+  else if (c.ct === 'myst') mystery(i);
+}
+function mystery(i) {
+  pop(i, 'question');
+  const r = Math.floor(g.rng() * 6);
+  if (r === 0) { const k = g.pool[Math.floor(g.rng() * g.pool.length)]; g.inv[k]++; g.st.items++; renderInv(); say(`CAIXA MISTERIOSA: você ganhou ${ITEMS[k].name}!`, 'good'); }
+  else if (r === 1) { score(200); say('CAIXA MISTERIOSA: +200 pontos!', 'good'); }
+  else if (r === 2) { g.inv.shield++; renderInv(); say('CAIXA MISTERIOSA: +1 escudo!', 'good'); }
+  else if (r === 3) { g.alarm = true; say('CAIXA MISTERIOSA: era uma pegadinha — tremor!', 'bad'); }
+  else if (r === 4) { steal(i); }
+  else { g.fogs.push({ x: i % g.w, y: (i / g.w) | 0, dx: 1, dy: 0, ttl: 4 }); recomputeFog(); say('CAIXA MISTERIOSA: uma nuvem de névoa saiu de dentro!', 'bad'); }
+}
+function floodOpen0(start) {
   const st = [start];
   while (st.length) {
     const i = st.pop(), c = g.cells[i];
@@ -286,6 +337,7 @@ function floodOpen(start) {
     if (c.ct === 'gold') { score(100); pop(i, 'coins'); say('Casa de ouro! +100 pontos.', 'good'); }
     else if (c.ct === 'compass') c.arrow = arrowFor(i);
     else if (c.ct === 'blur') c.bo = Math.floor(g.rng() * 3) - 1;
+    else if (c.ct) cellFx(i, c);
     paint(i);
     if (num(i) === 0) for (const j of g.nb[i]) st.push(j);
   }
@@ -335,17 +387,47 @@ function afterMove() {
   if (g.over) { hud(); return; }
   g.moves++;
   if (g.moves % g.d.fogEvery === 0) moveFogs();
+  if (g.blackout && g.moves >= g.blackout) { g.blackout = 0; recomputeFog(); say('A energia voltou.', 'info'); }
   if (g.moves >= g.nextTremor) tremor();
+  if (g.moves >= g.nextEvent) fireEvent();
   checkWin();
   hud();
 }
 
-function tremor() {
+/* ---- eventos globais: de tempos em tempos algo acontece no campo todo (bom ou ruim) ---- */
+const EVENTS = [
+  { good: 1, run() { const k = g.pool[Math.floor(g.rng() * g.pool.length)]; g.inv[k]++; g.st.items++; renderInv(); return `🎁 AJUDA HUMANITÁRIA: caiu um item (${ITEMS[k].name}).`; } },
+  { good: 1, run() { g.inv.shield++; renderInv(); return '🛡 BÊNÇÃO: +1 escudo.'; } },
+  { good: 1, run() { if (g.lives < MAX_LIVES) { g.lives++; return '💚 CURA: +1 vida.'; } score(50); return '💚 CURA: vidas cheias, +50 pontos.'; } },
+  { good: 1, run() { springOpen(); return '🍀 SORTE: uma casa segura foi aberta.'; } },
+  { good: 0, run() { const f = { x: Math.floor(g.rng() * g.w), y: Math.floor(g.rng() * g.h), dx: 1, dy: 1, ttl: 4 }; g.fogs.push(f); recomputeFog(); return '🌫 MARÉ DE NÉVOA: uma nuvem temporária surgiu.'; } },
+  { good: 0, run() { for (let n = 0; n < 3; n++) moveFogs(); return '🌬 VENTANIA: as nuvens de névoa foram arrastadas.'; } },
+  { good: 0, run() { tremor(2); return '🌋 TREMOR FORTE: mais minas se moveram.'; } },
+  { good: 0, run() { const h = [...g.cells.keys()].filter(j => { const c = g.cells[j]; return !c.o && !c.f && !c.det && !c.lock && !c.ice; }); shuffle(h).slice(0, Math.max(3, Math.round(g.d.ice / 5))).forEach(j => { g.cells[j].ice = true; paint(j); }); return '🥶 GELO SÚBITO: casas aleatórias congelaram.'; } },
+  { good: 0, run() { const oc = g.cells.findIndex(c => c.o && !c.m); if (oc >= 0) steal(oc); return '🦹 ROUBO: um ladrão invadiu o campo.'; } },
+  { good: 0, run() { g.blackout = g.moves + 4; recomputeFog(); return '🌑 APAGÃO: os números ficam ocultos por 4 lances (o ventilador resolve).'; } },
+];
+function fireEvent() {
+  g.nextEvent = g.moves + g.d.eventEvery + Math.floor(g.rng() * 3);
+  const e = EVENTS[Math.floor(g.rng() * EVENTS.length)];
+  const t = e.run();
+  g.lastEvent = t; sfx(e.good ? 'item' : 'quake');
+  setBanner('EVENTO · ' + t); say(t, e.good ? 'good' : 'bad');
+  clearTimeout(g.bannerT); g.bannerT = setTimeout(() => setBanner(''), 4500);
+}
+function rescueLock() {   // impede o travamento: sobraram só casas com cadeado e nenhum jeito de abrir
+  if (g.inv.key > 0 || g.inv.wrench > 0 || g.inv.dynamite > 0) return;
+  let locks = 0, other = 0;
+  for (const c of g.cells) if (!c.m && !c.o) { if (c.lock) locks++; else other++; }
+  if (locks && !other) { g.inv.key++; sfx('item'); say('Sem saída! Uma chave de emergência apareceu no seu equipamento.', 'info'); renderInv(); }
+}
+
+function tremor(extra = 0) {
   g.nextTremor = g.moves + g.d.every;
   const idx = shuffle([...Array(g.N).keys()].filter(i => { const c = g.cells[i]; return c.m && !c.o && !c.f && !c.det; }));
   let moved = 0; const touched = new Set();
   for (const i of idx) {
-    if (moved >= g.d.k) break;
+    if (moved >= g.d.k + extra) break;
     const opts = g.nb[i].filter(j => { const c = g.cells[j]; return !c.m && !c.o && !c.f && !c.det && !c.lock; });
     if (!opts.length) continue;
     const j = opts[Math.floor(g.rng() * opts.length)];
@@ -405,6 +487,7 @@ function flag(i) {
 function checkWin() {
   if (g.over) return;
   if (g.alarm) { g.alarm = false; say('ALARME! Um tremor extra foi disparado.', 'bad'); tremor(); }
+  rescueLock();
   if (g.cells.every(c => c.m || c.o)) win();
 }
 
