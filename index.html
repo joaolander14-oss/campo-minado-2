@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campo Minado 2</title>
+<link rel="icon" href="icons/bomb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1><img src="icons/bomb.png" alt=""> Campo Minado <span>2</span><em>v2.4</em></h1>
+    <div class="diffs" id="diffs">
+      <button data-d="facil">Fácil</button>
+      <button data-d="medio" class="on">Médio</button>
+      <button data-d="dificil">Difícil</button>
+      <button data-d="hardcore" class="hc" title="1 vida, sem escudo inicial, tremores rápidos, névoa grossa — pontos x2">☠ Hardcore</button>
+    </div>
+    <div class="tools">
+      <button id="bOnline" class="online" title="Corrida online: menor tempo vence, com rating">🌐 Online</button>
+      <button id="bNew" title="Novo jogo (N)">Novo jogo</button>
+      <button id="bFlag" title="Modo bandeira (F) — útil no celular"><img src="icons/flag.png" alt="">Bandeira</button>
+      <button id="bSnd" title="Som">Som: ligado</button>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="stat"><small>Vidas</small><div id="hLives" class="lives"></div></div>
+    <div class="stat"><small>Minas</small><b id="hMines">0</b></div>
+    <div class="stat"><small>Tempo</small><b id="hTime">0</b></div>
+    <div class="stat"><small>Pontos</small><b id="hScore">0</b></div>
+    <div class="stat"><small>Combo</small><b id="hCombo">x0</b></div>
+    <div class="stat quake"><small><img src="icons/bolt.png" alt=""> Tremor em</small><b id="hQuake">–</b></div>
+  </div>
+
+  <div class="main">
+    <div class="stage">
+      <div id="banner" class="banner"></div>
+      <div id="boardWrap"><div id="board"></div></div>
+      <div id="msg" class="msg">O primeiro clique é sempre seguro.</div>
+      <div id="count" class="count hidden"></div>
+    </div>
+
+    <aside>
+      <section id="race" class="hidden">
+        <h2>Corrida online</h2>
+        <div id="raceList" class="racelist"></div>
+      </section>
+      <section>
+        <h2>Equipamento</h2>
+        <div id="inv" class="inv"></div>
+        <div id="mapItems" class="mapitems"></div>
+        <p class="hint">Cada mapa só tem alguns tipos de item (sorteados). Eles ficam escondidos em casas seguras — use as teclas <kbd>1</kbd>, <kbd>2</kbd>… na ordem do equipamento.</p>
+      </section>
+      <section class="legend">
+        <h2>Mecânicas</h2>
+        <h3 class="good">Ajudam</h3>
+        <ul>
+          <li><img src="icons/heart.png" alt=""><span><b>Vida extra</b> — +1 vida (máx. 5).</span></li>
+          <li><img src="icons/shield.png" alt=""><span><b>Escudo</b> — absorve a próxima mina sozinho.</span></li>
+          <li><img src="icons/radar.png" alt=""><span><b>Radar</b> — marca todas as minas numa área 5×5.</span></li>
+          <li><img src="icons/wrench.png" alt=""><span><b>Kit de desarme</b> — abre uma casa; se for mina, desarma.</span></li>
+          <li><img src="icons/fan.png" alt=""><span><b>Ventilador</b> — afasta toda a névoa por 12 lances.</span></li>
+          <li><img src="icons/sonar.png" alt=""><span><b>Sonar</b> — conta as minas da linha e da coluna de uma casa.</span></li>
+          <li><img src="icons/dynamite.png" alt=""><span><b>Dinamite</b> — explode uma área 3×3: some com as minas e abre tudo.</span></li>
+          <li><img src="icons/key.png" alt=""><span><b>Chave</b> — abre um cadeado automaticamente.</span></li>
+          <li><img src="icons/chest.png" alt=""><span><b>Baú</b> — dá 2 itens aleatórios ao abrir.</span></li>
+          <li><img src="icons/trophy.png" alt=""><span><b>Combo</b> — aberturas seguras seguidas rendem pontos extras.</span></li>
+          <li><img src="icons/lupa.png" alt=""><span><b>Lupa</b> — abre uma casa segura para você.</span></li>
+          <li><img src="icons/hourglass.png" alt=""><span><b>Congelar</b> — pausa bombas-relógio e adia o tremor.</span></li>
+        </ul>
+        <h3 class="good">Tipos de casa</h3>
+        <ul>
+          <li><img src="icons/compass.png" alt=""><span><b>Casa bússola</b> — ao abrir, uma seta aponta para a mina fechada mais próxima.</span></li>
+          <li><img src="icons/coins.png" alt=""><span><b>Casa de ouro</b> — +100 pontos.</span></li>
+        </ul>
+        <h3 class="bad">Atrapalham</h3>
+        <ul>
+          <li><img src="icons/skull.png" alt=""><span><b>Mina pesada</b> — tira 2 vidas (o escudo ainda protege).</span></li>
+          <li><img src="icons/gas.png" alt=""><span><b>Mina de gás</b> — ao explodir, solta uma nuvem de névoa permanente.</span></li>
+          <li><img src="icons/siren.png" alt=""><span><b>Mina-sirene</b> — ao explodir, dispara um tremor.</span></li>
+          <li><span class="rgi">0–2</span><span><b>Casa borrada</b> — mostra um intervalo de 3 valores em vez do número exato; sem abrir ao redor.</span></li>
+          <li><img src="icons/bolt.png" alt=""><span><b>Tremor</b> — de tempos em tempos minas andam. Bandeiras e radar as prendem.</span></li>
+          <li><img src="icons/ice.png" alt=""><span><b>Gelo</b> — precisa de 2 cliques para abrir.</span></li>
+          <li><img src="icons/lock.png" alt=""><span><b>Cadeado</b> — exige uma chave (ou dinamite/desarme).</span></li>
+          <li><img src="icons/cloud.png" alt=""><span><b>Névoa</b> — nuvens à deriva escondem os números sob elas (e as mudanças do tremor). Esperar ou ventilar.</span></li>
+          <li><img src="icons/thief.png" alt=""><span><b>Ladrão</b> — escondido numa casa segura: ao abrir, rouba um item seu.</span></li>
+          <li><img src="icons/siren.png" alt=""><span><b>Alarme</b> — ao abrir, dispara um tremor na hora.</span></li>
+          <li><img src="icons/timebomb.png" alt=""><span><b>Bomba-relógio</b> — ao abrir, clique nela de novo antes de acabar o tempo.</span></li>
+        </ul>
+        <p class="hint">Clique esquerdo abre · direito marca · clique num número com bandeiras certas abre ao redor.</p>
+      </section>
+    </aside>
+  </div>
+
+  <footer>Ícones por <a href="https://icons8.com" target="_blank" rel="noopener">Icons8</a></footer>
+</div>
+
+<div id="modal" class="modal hidden"><div class="card">
+  <img id="mIcon" src="icons/trophy.png" alt="">
+  <h2 id="mTitle"></h2>
+  <p id="mText"></p>
+  <button id="mAgain">Jogar de novo</button>
+</div></div>
+
+<div id="lobby" class="modal hidden"><div class="card wide">
+  <h2>🌐 Corrida online</h2>
+  <p class="hint2">Todos jogam o <b>mesmo campo</b>. Menor tempo vence. Times de 1 a 4 (solo → quarteto): o tempo do time é a <b>média</b> de todos. Rating considera tempo, adversário, itens, minas e hazards.</p>
+  <div class="row"><label>Seu nome <input id="lbName" maxlength="14"></label><span id="lbRating"></span></div>
+  <div id="lbStart">
+    <div class="row"><button id="lbVsBots">🤖 Jogar contra bots (sem internet)</button></div>
+    <div class="row"><button id="lbCreate">Criar sala</button><span>ou</span><input id="lbCodeIn" maxlength="5" placeholder="CÓDIGO" style="text-transform:uppercase;width:90px"><button id="lbJoin">Entrar</button></div>
+  </div>
+  <div id="lbRoom" class="hidden">
+    <div class="row"><b>Sala:</b> <span id="lbCode" class="code"></span><button id="lbCopy">Copiar</button></div>
+    <div class="row">
+      <label>Dificuldade <select id="lbDiff"><option value="facil">Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option><option value="hardcore">Hardcore</option></select></label>
+      <label>Times de <select id="lbSize"><option value="1">Solo (1)</option><option value="2">Dupla (2)</option><option value="3">Trio (3)</option><option value="4">Quarteto (4)</option></select></label>
+    </div>
+    <div id="lbBots" class="row">
+      <label>🤖 Bot <select id="lbBotSkill"><option value="facil">Iniciante</option><option value="normal" selected>Normal</option><option value="dificil">Veterano</option><option value="expert">Expert</option></select></label>
+      <button id="lbAddBot">+ Bot</button><button id="lbFillBots">Completar times</button><button id="lbClearBots">Remover bots</button>
+    </div>
+    <div id="lbPlayers" class="players"></div>
+    <p id="lbHelp" class="hint2"></p>
+    <div class="row"><button id="lbGo">Iniciar corrida</button><button id="lbLeave">Sair da sala</button></div>
+  </div>
+  <p id="lbMsg"></p>
+  <button id="lbClose">Fechar</button>
+</div></div>
+
+<div id="res" class="modal hidden"><div class="card wide"><div id="resBody"></div><button id="resClose">Fechar</button></div></div>
+
+<script src="game.js?v=7"></script>
+<script src="mp.js?v=3"></script>
+</body>
+</html>
